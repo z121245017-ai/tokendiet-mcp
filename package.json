@@ -1,0 +1,40 @@
+{
+  "name": "tokendiet-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Open-Core MCP server, CLI, and GitHub Action to audit MCP JSON Schema token weight, simulate O(T^2) multi-turn prompt-cache TTL cliffs across 9 LLMs, find optimal /compact checkpoints, and block CLAUDE.md/AGENTS.md/.mcp.json bloat in PRs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "z121245017-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z121245017-ai/tokendiet-mcp.git"
+  },
+  "homepage": "https://github.com/z121245017-ai/tokendiet-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/z121245017-ai/tokendiet-mcp/issues"
+  },
+  "bin": {
+    "tokendiet-mcp": "./bin/tokendiet-mcp.mjs",
+    "tokendiet-action": "./bin/github-action.mjs"
+  },
+  "main": "./src/mcpServer.mjs",
+  "scripts": {
+    "start": "node ./bin/tokendiet-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "token-cost",
+    "prompt-caching",
+    "claude-code",
+    "cursor",
+    "agents-md",
+    "claude-md",
+    "github-actions",
+    "finops"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

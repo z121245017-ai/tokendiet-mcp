@@ -1,0 +1,53 @@
+name: 'TokenDiet Agent & MCP Token Budget Gate'
+description: 'Audit CLAUDE.md, AGENTS.md, .cursorrules, and .mcp.json token bloat in PRs against max-baseline-tokens with inline ::error annotations.'
+author: 'z121245017-ai'
+
+branding:
+  icon: 'sliders'
+  color: 'green'
+
+inputs:
+  workspace:
+    description: 'Target directory to scan for CLAUDE.md, AGENTS.md, .cursorrules, .windsurfrules, and .mcp.json (defaults to repository root).'
+    required: false
+    default: '.'
+  max-baseline-tokens:
+    description: 'Maximum allowed static prefix token count per turn across always-on instruction files and MCP tool schemas.'
+    required: false
+    default: '12000'
+  turns:
+    description: 'Coding session turn count used to compute cumulative prefix cost projections.'
+    required: false
+    default: '30'
+  sessions-per-month:
+    description: 'Monthly coding session count used for budget projections.'
+    required: false
+    default: '20'
+  model:
+    description: 'Reference LLM pricing tier ID (e.g. claude_sonnet_4_5, claude_opus_4_5, gpt_5, gemini_2_5_pro, deepseek_v3).'
+    required: false
+    default: 'claude_sonnet_4_5'
+  fail-on-duplicates:
+    description: 'Emit error and fail when cross-file duplicate instructions are detected (e.g. identical rules in CLAUDE.md and AGENTS.md).'
+    required: false
+    default: 'false'
+  fail-on-unpinned-mcp:
+    description: 'Emit error and fail when MCP schemas expose additionalProperties: true or wildcard eager mounts.'
+    required: false
+    default: 'false'
+
+outputs:
+  scanned-files:
+    description: 'Number of agent instruction and MCP configuration files inspected.'
+  baseline-tokens:
+    description: 'Measured static prefix tokens per turn (rules + MCP schemas).'
+  recommended-slim-tokens:
+    description: 'Target static prefix tokens per turn after deduplication and MCP pruning.'
+  optimal-compact-turn:
+    description: 'Recommended /compact turn checkpoint minimizing multi-turn session spend.'
+  report-json:
+    description: 'Structured JSON summary of token weights, findings, and session cost projections.'
+
+runs:
+  using: 'node20'
+  main: 'bin/github-action.mjs'
