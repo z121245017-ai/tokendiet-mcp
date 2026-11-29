@@ -4,6 +4,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](./package.json)
 
+> - **Interactive Browser Sandbox (6 Tools, Zero Upload)**: **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)** — Test companion NovaCraft DevSecOps, `BigInt` JSON schema, and SQL lock engines in browser RAM (`connect-src 'none'`).
+> - **Open-Core Edition Split**: This MIT repo provides the full local CLI, `stdio` MCP server, and `@v1` GitHub Action; NovaCraft's commercial Pro line provides portable air-gapped single-file HTML workbenches and batch export kits.
+> - **Self-Serve Commercial Checkout**: Unlock single offline Pro studios (`$6.90–$9.90`) or the **8-in-1 Offline Developer Suite (`$29.00`)** via Base `USDC` / BSC `USDT` at **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)**.
+
 **Zero-dependency Open-Core MCP Server, CLI, and GitHub Action** for auditing MCP JSON Schema token weight, simulating multi-turn `O(T^2)` prompt-cache TTL cliffs across 9 LLM pricing tiers, computing cost-minimizing `/compact` checkpoints, and blocking `CLAUDE.md` / `AGENTS.md` / `.cursorrules` / `.mcp.json` bloat in pull requests.
 
 - **100% Local & Offline**: Zero external runtime dependencies, zero network telemetry, non-root `node:22-alpine` container.
